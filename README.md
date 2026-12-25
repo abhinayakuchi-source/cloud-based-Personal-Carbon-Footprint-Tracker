@@ -163,130 +163,345 @@ Reports include:
 
 Supported reporting periods: Today, Week, Month, and Year.
 
+---
+
 ## 🏗️ System Architecture
 
-```text
-                  🌱 CARBONTRACK
-                        |
-                        ▼
-              ┌───────────────────┐
-              │     FRONTEND      │
-              │                   │
-              │ HTML5 / CSS3      │
-              │ Bootstrap 5       │
-              │ JavaScript        │
-              │ Chart.js          │
-              └─────────┬─────────┘
-                        |
-                     REST API
-                        |
-                        ▼
-              ┌───────────────────┐
-              │      BACKEND      │
-              │                   │
-              │ Node.js           │
-              │ Express.js        │
-              │ JWT Authentication│
-              │ bcryptjs          │
-              └─────────┬─────────┘
-                        |
-                     Mongoose
-                        |
-                        ▼
-              ┌───────────────────┐
-              │   MONGODB ATLAS   │
-              │                   │
-              │   Cloud Database  │
-              └───────────────────┘
+CarbonTrack follows a modular three-tier architecture that separates the presentation layer, application logic, and cloud database.
+
+```mermaid
+flowchart TB
+    USER(["👤 USER"])
+
+    subgraph PRESENTATION["PRESENTATION LAYER — FRONTEND"]
+        direction TB
+        UI["Web Application<br/>HTML5 · CSS3 · Bootstrap 5"]
+        AUTH_UI["Authentication Interface<br/>Login · Registration · Profile"]
+        INPUT["Carbon Input Interface<br/>Transportation · Electricity<br/>Food · Lifestyle"]
+        DASH["Analytics Interface<br/>Dashboard · History · Reports"]
+        VIS["Chart.js Visualizations<br/>Trends · Comparisons · Insights"]
+    end
+
+    subgraph APPLICATION["APPLICATION LAYER — BACKEND"]
+        direction TB
+        API["REST API<br/>Node.js · Express.js"]
+        ROUTER["API Routing Layer<br/>Request Handling"]
+        MIDDLE["Authentication Middleware<br/>JWT Verification"]
+        CTRL["Controller Layer<br/>Authentication · Carbon<br/>Dashboard · History · Reports"]
+        SERVICE["Business Logic Layer<br/>Carbon Calculation<br/>Analytics · Recommendations"]
+        VALID["Validation & Error Handling<br/>Input Validation · Error Middleware"]
+    end
+
+    subgraph DATA["DATA LAYER — CLOUD DATABASE"]
+        direction TB
+        MONGO["MongoDB Atlas<br/>Cloud Database"]
+        USER_MODEL["User Model"]
+        CARBON_MODEL["Carbon Record Model"]
+        GOAL_MODEL["Goal Model"]
+        REC_MODEL["Recommendation Model"]
+    end
+
+    USER --> UI
+    UI --> AUTH_UI
+    UI --> INPUT
+    UI --> DASH
+    DASH --> VIS
+
+    AUTH_UI --> API
+    INPUT --> API
+    DASH --> API
+
+    API --> ROUTER
+    ROUTER --> MIDDLE
+    MIDDLE --> CTRL
+    CTRL --> VALID
+    VALID --> SERVICE
+
+    SERVICE <--> MONGO
+    MONGO --- USER_MODEL
+    MONGO --- CARBON_MODEL
+    MONGO --- GOAL_MODEL
+    MONGO --- REC_MODEL
+
+    SERVICE --> CTRL
+    CTRL --> API
+    API --> VIS
+    VIS --> USER
 ```
 
-## 🔄 Application Workflow
+### Architecture Responsibilities
 
-```text
-             USER
-               |
-               ▼
-         Register / Login
-               |
-               ▼
-        JWT Authentication
-               |
-               ▼
-        Carbon Calculator
-               |
-       ┌───────┼────────┐
-       ▼       ▼        ▼
-   Transport Electricity Food
-               |
-               ▼
-           Lifestyle
-               |
-               ▼
-       Carbon Calculation
-               |
-               ▼
-          REST API
-               |
-               ▼
-         MongoDB Atlas
-               |
-               ▼
-       Dashboard & Analytics
-               |
-     ┌─────────┼──────────┐
-     ▼         ▼          ▼
-  History    Reports     Goals
-               |
-               ▼
-       Recommendations
+| Layer | Components | Responsibility |
+|---|---|---|
+| Presentation | HTML, CSS, Bootstrap, JavaScript | User interaction and interface rendering |
+| API Communication | REST API, HTTP requests | Transfers data between frontend and backend |
+| Authentication | JWT, bcryptjs, middleware | User authentication and access protection |
+| Application Logic | Controllers and services | Carbon calculations and business operations |
+| Data Management | Mongoose models | Database interaction and data organization |
+| Cloud Storage | MongoDB Atlas | Persistent storage of application records |
+| Visualization | Chart.js | Displays emission analytics and trends |
+
+---
+
+## 🔄 Application Workflow & Data Processing
+
+CarbonTrack follows a structured data-processing workflow, beginning with user authentication and ending with personalized analytics and sustainability recommendations.
+
+```mermaid
+flowchart TD
+    START(["START"])
+
+    AUTH{"User Authenticated?"}
+
+    REGISTER["User Registration / Login"]
+    JWT["JWT Token Generation<br/>Password Verification"]
+
+    PROFILE["Load User Profile"]
+
+    INPUT["Enter Activity Information"]
+
+    CATEGORY{"Select Emission Category"}
+
+    TRANSPORT["Transportation Inputs<br/>Vehicle Type · Fuel · Distance"]
+    ELECTRIC["Electricity Inputs<br/>Consumption · Renewable Usage"]
+    FOOD["Food Inputs<br/>Diet · Dairy Consumption"]
+    LIFESTYLE["Lifestyle Inputs<br/>Activity Level"]
+
+    VALIDATE["Validate Input Data"]
+
+    CALCULATE["Carbon Calculation Engine<br/>Apply Category-Specific<br/>Emission Factors"]
+
+    TOTAL["Calculate Total Estimated<br/>Carbon Footprint"]
+
+    STORE["Save Carbon Record<br/>in MongoDB Atlas"]
+
+    ANALYTICS["Retrieve Historical Records<br/>and Aggregate Emissions"]
+
+    DASHBOARD["Generate Dashboard Metrics<br/>Daily · Weekly · Monthly"]
+
+    INSIGHTS["Category Analysis<br/>Trends · Comparisons"]
+
+    GOALS["Evaluate Monthly<br/>Carbon Reduction Goals"]
+
+    RECOMMEND["Generate Sustainability<br/>Recommendations"]
+
+    REPORT["Generate Carbon Reports<br/>and Visualizations"]
+
+    END(["USER VIEWS RESULTS"])
+
+    START --> AUTH
+    AUTH -- No --> REGISTER
+    REGISTER --> JWT
+    AUTH -- Yes --> PROFILE
+    JWT --> PROFILE
+
+    PROFILE --> INPUT
+    INPUT --> CATEGORY
+
+    CATEGORY --> TRANSPORT
+    CATEGORY --> ELECTRIC
+    CATEGORY --> FOOD
+    CATEGORY --> LIFESTYLE
+
+    TRANSPORT --> VALIDATE
+    ELECTRIC --> VALIDATE
+    FOOD --> VALIDATE
+    LIFESTYLE --> VALIDATE
+
+    VALIDATE --> CALCULATE
+    CALCULATE --> TOTAL
+    TOTAL --> STORE
+
+    STORE --> ANALYTICS
+    ANALYTICS --> DASHBOARD
+    DASHBOARD --> INSIGHTS
+
+    INSIGHTS --> GOALS
+    GOALS --> RECOMMEND
+    RECOMMEND --> REPORT
+    REPORT --> END
 ```
+
+### Data Processing Stages
+
+| Stage | Processing | Output |
+|---|---|---|
+| 1. Authentication | Verify user credentials | Authenticated user |
+| 2. Input Collection | Collect activity information | User activity data |
+| 3. Validation | Validate submitted inputs | Validated activity data |
+| 4. Calculation | Apply emission factors | Estimated CO₂e |
+| 5. Storage | Save calculation records | MongoDB documents |
+| 6. Analytics | Aggregate historical records | Category and period metrics |
+| 7. Goal Evaluation | Compare emissions with targets | Goal progress |
+| 8. Recommendations | Analyze emission categories | Sustainability suggestions |
+| 9. Reporting | Prepare summaries and charts | User-facing reports |
+
+---
 
 ## ☁️ Cloud Deployment Architecture
 
-CarbonTrack uses a three-tier cloud deployment architecture.
+CarbonTrack uses a distributed cloud deployment model with independent frontend hosting, backend hosting, and managed database services.
 
-```text
-                  INTERNET
-                      |
-                      ▼
-              ┌───────────────┐
-              │    NETLIFY    │
-              │               │
-              │   Frontend    │
-              └───────┬───────┘
-                      |
-                  HTTPS / API
-                      |
-                      ▼
-              ┌───────────────┐
-              │    RENDER     │
-              │               │
-              │ Node.js API   │
-              │ Express.js    │
-              └───────┬───────┘
-                      |
-                   Mongoose
-                      |
-                      ▼
-              ┌───────────────┐
-              │ MONGODB ATLAS │
-              │               │
-              │ Cloud Database│
-              └───────────────┘
+### Cloud Infrastructure
+
+```mermaid
+flowchart TB
+    USER(["🌍 INTERNET USERS"])
+
+    subgraph CLIENT["CLIENT ENVIRONMENT"]
+        BROWSER["Web Browser<br/>Desktop · Tablet · Mobile"]
+        FRONT["Frontend Application<br/>HTML5 · CSS3 · JavaScript<br/>Bootstrap · Chart.js"]
+    end
+
+    subgraph NETLIFY["FRONTEND HOSTING — NETLIFY"]
+        HOST["Static Website Hosting"]
+        ASSETS["Frontend Assets<br/>HTML · CSS · JS"]
+    end
+
+    subgraph RENDER["BACKEND HOSTING — RENDER"]
+        SERVER["Node.js Runtime"]
+        EXPRESS["Express.js REST API"]
+        AUTH["JWT Authentication<br/>Authorization Middleware"]
+        LOGIC["Controllers & Services<br/>Carbon Calculation<br/>Analytics · Reports"]
+        CONFIG["Environment Configuration<br/>Database URI · JWT Secret"]
+    end
+
+    subgraph ATLAS["DATABASE HOSTING — MONGODB ATLAS"]
+        DB["Managed MongoDB Cluster"]
+        USERS["User Collection"]
+        RECORDS["Carbon Records Collection"]
+        GOALS["Goals Collection"]
+        RECOMMENDATIONS["Recommendations Collection"]
+    end
+
+    USER --> BROWSER
+    BROWSER --> HOST
+    HOST --> ASSETS
+    ASSETS --> FRONT
+
+    FRONT <-->|HTTPS / REST API| EXPRESS
+
+    SERVER --> EXPRESS
+    EXPRESS --> AUTH
+    AUTH --> LOGIC
+    CONFIG --> SERVER
+
+    LOGIC <-->|Mongoose / MongoDB Connection| DB
+
+    DB --- USERS
+    DB --- RECORDS
+    DB --- GOALS
+    DB --- RECOMMENDATIONS
 ```
 
-### Cloud Services
+### Cloud Deployment Responsibilities
 
-| Service | Purpose |
+| Cloud Service | Deployment Component | Technical Purpose |
+|---|---|---|
+| Netlify | Frontend | Hosts the public web application |
+| Render | Backend | Runs the Node.js and Express.js API |
+| MongoDB Atlas | Database | Provides managed cloud data storage |
+| GitHub | Source Repository | Stores and manages project source code |
+
+### Cloud Communication Flow
+
+1. Users access CarbonTrack through the Netlify-hosted frontend.
+2. The frontend sends API requests to the Render-hosted backend using HTTPS.
+3. Express.js routes incoming requests to the appropriate application controllers.
+4. Authentication middleware verifies protected requests.
+5. Controllers and services process application logic.
+6. Mongoose communicates with MongoDB Atlas to retrieve or store records.
+7. The backend returns JSON responses to the frontend.
+8. JavaScript updates dashboard information and Chart.js visualizations.
+
+---
+
+## 🔐 Authentication & Data Security Flow
+
+```mermaid
+flowchart TD
+    USER(["USER"])
+    LOGIN["Submit Login Credentials"]
+    API["Authentication API"]
+    FIND["Retrieve User from MongoDB"]
+    CHECK["Compare Password<br/>using bcryptjs"]
+    VALID{"Credentials Valid?"}
+    TOKEN["Generate JWT"]
+    RESPONSE["Return Authentication Response"]
+    ACCESS["Access Protected API"]
+    VERIFY["JWT Authentication Middleware"]
+    ALLOW{"Token Valid?"}
+    DENY["Reject Unauthorized Request"]
+    DATA["Process Authorized Request"]
+
+    USER --> LOGIN
+    LOGIN --> API
+    API --> FIND
+    FIND --> CHECK
+    CHECK --> VALID
+
+    VALID -- No --> RESPONSE
+    VALID -- Yes --> TOKEN
+    TOKEN --> RESPONSE
+    RESPONSE --> ACCESS
+    ACCESS --> VERIFY
+    VERIFY --> ALLOW
+
+    ALLOW -- No --> DENY
+    ALLOW -- Yes --> DATA
+```
+
+### Security Mechanisms
+
+- bcryptjs for password hashing.
+- JWT for authenticated sessions.
+- Middleware for protected API access.
+- User-specific database queries.
+- Environment variables for sensitive configuration.
+- Input validation and error handling.
+
+---
+
+## 📦 Database Architecture
+
+CarbonTrack uses MongoDB Atlas as its cloud-hosted NoSQL database, with Mongoose models organizing application data.
+
+```mermaid
+flowchart TB
+    APP["CarbonTrack Backend"]
+
+    subgraph DB["MONGODB ATLAS"]
+        USER["User Model<br/>Account · Credentials · Profile"]
+        CARBON["CarbonRecord Model<br/>Category · Emissions · Date"]
+        GOAL["Goal Model<br/>Monthly Target · Progress"]
+        REC["Recommendation Model<br/>Category · Suggestions"]
+    end
+
+    APP --> USER
+    APP --> CARBON
+    APP --> GOAL
+    APP --> REC
+
+    USER -. "User-specific association" .-> CARBON
+    USER -. "User-specific association" .-> GOAL
+    USER -. "User-specific association" .-> REC
+```
+
+### Database Model Responsibilities
+
+| Model | Stored Information |
 |---|---|
-| Netlify | Frontend hosting |
-| Render | Backend API hosting |
-| MongoDB Atlas | Cloud database |
-| GitHub | Source code management |
+| User | Account details, credentials, profile information |
+| CarbonRecord | Activity inputs, emission values, calculation dates |
+| Goal | Personal carbon targets and progress |
+| Recommendation | Sustainability recommendation information |
+
+---
 
 ## 🛠️ Technology Stack
 
 ### Frontend
+
 <p>
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white"/>
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white"/>
@@ -296,6 +511,7 @@ CarbonTrack uses a three-tier cloud deployment architecture.
 </p>
 
 ### Backend
+
 <p>
   <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"/>
   <img src="https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white"/>
@@ -304,6 +520,7 @@ CarbonTrack uses a three-tier cloud deployment architecture.
 </p>
 
 ### Database & Security
+
 <p>
   <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white"/>
   <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white"/>
@@ -311,6 +528,7 @@ CarbonTrack uses a three-tier cloud deployment architecture.
 </p>
 
 ### Cloud & Development Tools
+
 <p>
   <img src="https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white"/>
   <img src="https://img.shields.io/badge/Render-000000?style=flat-square&logo=render&logoColor=white"/>
@@ -318,6 +536,8 @@ CarbonTrack uses a three-tier cloud deployment architecture.
   <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"/>
   <img src="https://img.shields.io/badge/npm-CB3837?style=flat-square&logo=npm&logoColor=white"/>
 </p>
+
+---
 
 ## 📁 Project Structure
 
@@ -371,6 +591,8 @@ Personal-Carbon-Footprint-Tracker/
 └── README.md
 ```
 
+---
+
 ## 📊 Carbon Calculation Methodology
 
 CarbonTrack estimates emissions using activity-specific inputs and emission factors.
@@ -386,6 +608,8 @@ The selected inputs are combined to estimate the user's overall carbon footprint
 
 > **Note:** CarbonTrack provides estimated emissions for educational and personal tracking purposes. Actual emissions may vary depending on energy sources, travel conditions, individual consumption, and other environmental factors.
 
+---
+
 ## 🔐 Security Implementation
 
 The application incorporates:
@@ -398,6 +622,8 @@ The application incorporates:
 - Input validation
 - Environment-based configuration
 - Sensitive credentials excluded from GitHub
+
+---
 
 ## 🔗 API Endpoints
 
@@ -413,6 +639,8 @@ The application incorporates:
 | Change Password | PUT | `/api/profile/password` |
 | Reports | GET | `/api/reports` |
 | Health Check | GET | `/api/health` |
+
+---
 
 ## ⚙️ Local Installation & Setup
 
@@ -469,6 +697,8 @@ Open `frontend/index.html` in your web browser.
 
 **Important:** Configure the frontend API base URL to point to your local backend when running locally.
 
+---
+
 ## 🧪 Testing & Validation
 
 The application can be tested across the following areas:
@@ -490,6 +720,8 @@ The application can be tested across the following areas:
 - Cloud database connectivity
 - Live application deployment
 
+---
+
 ## 🚀 Live Deployment
 
 CarbonTrack is deployed using cloud services.
@@ -500,6 +732,8 @@ CarbonTrack is deployed using cloud services.
 | Backend | Render | [Open Backend API](https://carbontrack-api-p2lz.onrender.com/) |
 | Database | MongoDB Atlas | Cloud-hosted database |
 | Source Code | GitHub | [View Repository](https://github.com/abhinayakuchi-source/cloud-based-Personal-Carbon-Footprint-Tracker) |
+
+---
 
 ## 🔮 Future Enhancements
 
@@ -516,6 +750,8 @@ CarbonTrack is deployed using cloud services.
 - Environmental awareness content
 - Production monitoring
 - Improved mobile experience
+
+---
 
 ## 🎓 Academic & Technical Learning Outcomes
 
@@ -534,11 +770,15 @@ This project demonstrates practical implementation of:
 - Git and GitHub
 - Secure Web Application Development
 
+---
+
 ## 💼 Resume Description
 
 **CarbonTrack – Cloud-Based Personal Carbon Footprint Tracking and Analytics Platform**
 
 Developed a full-stack cloud-based platform that enables users to calculate, track, analyze, and monitor personal carbon emissions across transportation, electricity, food, and lifestyle categories. Implemented JWT authentication, bcrypt password hashing, MongoDB Atlas cloud storage, interactive Chart.js dashboards, historical analytics, personal carbon goals, reports, and sustainability recommendations. Deployed the application using Netlify, Render, and MongoDB Atlas.
+
+---
 
 ## 👩‍💻 Developer
 
@@ -546,7 +786,7 @@ Developed a full-stack cloud-based platform that enables users to calculate, tra
 
 B.Tech – Artificial Intelligence & Data Science
 
-<p align="left">
+<p align="center">
   <a href="https://abhinayakuchi-source.github.io/kuchi-abhinaya-portfolio/">
     <img src="https://img.shields.io/badge/Portfolio-Visit-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white"/>
   </a>
@@ -557,6 +797,8 @@ B.Tech – Artificial Intelligence & Data Science
     <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white"/>
   </a>
 </p>
+
+---
 
 ## 📜 License
 
