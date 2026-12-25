@@ -1,701 +1,505 @@
 # 🌱 CarbonTrack
-## Cloud-Based Personal Carbon Footprint Tracking and Analytics Platform
+### Cloud-Based Personal Carbon Footprint Tracking & Analytics Platform
 
-> Track • Analyze • Compare • Reduce
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-CarbonTrack-2E8B57?style=for-the-badge&logo=leaflet&logoColor=white" />
+  <img src="https://img.shields.io/badge/Cloud_Computing-Enabled-2196F3?style=for-the-badge&logo=icloud&logoColor=white" />
+  <img src="https://img.shields.io/badge/Full_Stack-Application-8E44AD?style=for-the-badge" />
+</p>
 
-CarbonTrack is a cloud-based personal carbon footprint tracking and analytics platform that helps users calculate, monitor, analyze, and reduce their estimated carbon emissions from transportation, electricity, food, and lifestyle activities.
+<p align="center">
+  <strong>Track • Analyze • Compare • Reduce</strong>
+</p>
 
----
+<p align="center">
+  A cloud-based sustainability platform that helps individuals calculate, monitor, and analyze their estimated carbon footprint through interactive dashboards and personalized insights.
+</p>
 
-## 🚀 Live Demo
+## 🌐 Connect With Me
 
-🌐 **Live Application:**  
-https://carbontrack-platform.netlify.app/
+<p align="center">
+  <a href="https://abhinayakuchi-source.github.io/kuchi-abhinaya-portfolio/">
+    <img src="https://img.shields.io/badge/🌐_PORTFOLIO-Visit_My_Website-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"/>
+  </a>
+  <a href="https://www.linkedin.com/in/abhinaya-kuchi/">
+    <img src="https://img.shields.io/badge/LINKEDIN-Connect_With_Me-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+  </a>
+  <a href="https://github.com/abhinayakuchi-source">
+    <img src="https://img.shields.io/badge/GITHUB-Explore_My_Projects-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+  </a>
+</p>
 
-⚙️ **Backend API:**  
-https://carbontrack-api-p2lz.onrender.com/
+## 🚀 Explore CarbonTrack
 
-📦 **GitHub Repository:**  
-https://github.com/abhinayakuchi-source/cloud-based-Personal-Carbon-Footprint-Tracker
-
-☁️ **Database:**  
-MongoDB Atlas
-
----
+<p align="center">
+  <a href="https://carbontrack-platform.netlify.app/">
+    <img src="https://img.shields.io/badge/🚀_LIVE_APPLICATION-Visit_CarbonTrack-2E8B57?style=for-the-badge&logo=netlify&logoColor=white" />
+  </a>
+  <a href="https://carbontrack-api-p2lz.onrender.com/">
+    <img src="https://img.shields.io/badge/⚙️_BACKEND_API-Explore_API-512BD4?style=for-the-badge&logo=render&logoColor=white" />
+  </a>
+  <a href="https://github.com/abhinayakuchi-source/cloud-based-Personal-Carbon-Footprint-Tracker">
+    <img src="https://img.shields.io/badge/📂_SOURCE_CODE-View_Repository-181717?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+</p>
 
 ## 📌 Project Overview
 
-CarbonTrack is designed to help individuals understand the estimated environmental impact of their everyday activities.
+CarbonTrack is a full-stack, cloud-based personal carbon footprint tracking and analytics platform designed to help individuals understand the environmental impact of their everyday activities.
 
-The platform allows users to:
+The application calculates estimated carbon emissions across four major categories:
 
-- Create a personal account
-- Securely log in
-- Enter personal information
-- Calculate carbon emissions
-- Track transportation emissions
-- Track electricity-related emissions
-- Track food-related emissions
-- Track lifestyle-related emissions
-- View interactive analytics
-- Monitor historical calculations
-- Compare emission periods
-- Set personal carbon goals
-- Receive sustainability recommendations
-- Generate carbon footprint reports
+- 🚗 Transportation
+- ⚡ Electricity
+- 🍃 Food
+- 🌿 Lifestyle
 
-The application uses a full-stack architecture with a JavaScript frontend, Node.js and Express.js backend, MongoDB Atlas cloud database, JWT authentication, bcrypt password hashing, and Chart.js visualizations.
+Users can record their activities, monitor historical emissions, visualize category-wise analytics, compare emission periods, establish monthly carbon goals, and receive personalized sustainability recommendations.
 
----
+The platform combines frontend technologies, REST API development, cloud database management, authentication, and interactive data visualization.
 
-## 🎯 Project Objectives
+## ✨ Key Features
 
-- Calculate estimated personal carbon emissions.
-- Track carbon footprint records over time.
-- Analyze emissions by category.
-- Identify the highest emission source.
-- Compare current and previous emission periods.
-- Set personal carbon reduction goals.
-- Monitor progress toward carbon goals.
-- Provide sustainability recommendations.
-- Generate carbon footprint reports.
-- Store application data using a cloud database.
-- Demonstrate practical cloud computing concepts.
-- Deploy the application as a publicly accessible web application.
+### 👤 User Management & Authentication
 
----
-
-## ✨ Features
-
-### 👤 User Management
-
-- User registration
-- Secure login
+- User registration and secure login
 - JWT-based authentication
 - Password hashing using bcryptjs
-- Protected application pages
+- Protected application pages and API routes
 - Personal profile management
 - Password change functionality
 - User-specific data access
-- Monthly carbon goal configuration
 
 ### 🚗 Transportation Tracking
 
-CarbonTrack supports:
+Track estimated emissions from:
 
-- Petrol cars
-- Diesel cars
+- Petrol and diesel vehicles
 - Electric cars
 - Motorcycles
-- Buses
-- Trains
+- Buses and trains
 - Public transportation
 - Flights
 - Travel distance
 
-The system calculates estimated transportation-related CO₂e emissions.
-
 ### ⚡ Electricity Tracking
 
-Users can provide:
-
-- Electricity consumption
+- Electricity consumption tracking
 - Renewable energy usage
 - Household information
+- Estimated electricity-related emissions
 
-The system estimates electricity-related emissions.
+### 🍃 Food & Lifestyle Tracking
 
-### 🍃 Food Tracking
-
-CarbonTrack considers:
-
-- Vegetarian food habits
+- Vegetarian and non-vegetarian food habits
 - Mixed food habits
-- Non-vegetarian food habits
 - Dairy consumption
+- Lifestyle activity levels
+- Estimated category-wise emissions
 
-### 🌿 Lifestyle Tracking
-
-Users can select their lifestyle activity level.
-
-The system estimates lifestyle-related emissions and includes them in the overall footprint.
-
-### 📊 Interactive Dashboard
+### 📊 Interactive Analytics Dashboard
 
 The dashboard provides:
 
 - Total carbon emissions
-- Today's emissions
-- Weekly emissions
-- Monthly emissions
+- Daily, weekly, and monthly emissions
 - Average emissions
 - Total calculation records
 - Category-wise emission breakdown
 - Highest emission source
-- Monthly emission trend
-- Personal goal progress
-- Current vs previous month comparison
-- Smart sustainability insights
+- Monthly emission trends
+- Personal carbon goal progress
+- Current versus previous month comparison
+- Sustainability insights
 
 ### 📈 Data Visualization
 
-Chart.js is used to visualize:
+Interactive Chart.js visualizations for:
 
 - Transportation emissions
 - Electricity emissions
 - Food emissions
 - Lifestyle emissions
-- Category breakdown
+- Category comparisons
 - Monthly emission trends
 
 ### 🕒 Carbon History
 
-Users can view previous calculations using:
-
-- All History
-- Today
-- This Month
-- This Year
-
-Each record contains emission information and its calculation date.
+- View previous carbon calculations
+- Filter records by today, month, or year
+- Monitor historical emission patterns
+- Review calculation dates and emission values
 
 ### 🎯 Personal Carbon Goals
 
-Users can define a monthly carbon target.
+- Set monthly carbon reduction targets
+- Monitor current emissions
+- Compare actual emissions with targets
+- Track goal progress and percentages
 
-The system displays:
+### 💡 Smart Sustainability Recommendations
 
-- Current emissions
-- Target emissions
-- Goal progress
-- Progress percentage
-
-### 💡 Smart Recommendations
-
-CarbonTrack provides recommendations based on emission categories.
-
-Examples include:
+Receive suggestions based on emission categories, including:
 
 - Using public transportation
 - Reducing unnecessary travel
-- Cycling or walking for suitable journeys
+- Walking or cycling for suitable journeys
 - Improving electricity efficiency
 - Increasing renewable energy usage
 - Choosing lower-impact meals
 - Developing sustainable daily habits
 
-### 📄 Reports
+### 📄 Carbon Footprint Reports
 
-Reports provide:
+Reports include:
 
 - Reporting period
 - Total emissions
 - Average emissions
-- Category-wise emissions
+- Category-wise breakdown
 - Highest emission source
-- Recommendations
-- Carbon calculation records
+- Sustainability recommendations
+- Historical calculation records
 
-Supported periods:
-
-- Today
-- Week
-- Month
-- Year
-
-### 🔐 Security
-
-CarbonTrack includes:
-
-- JWT authentication
-- bcryptjs password hashing
-- Protected API routes
-- Authentication middleware
-- User-specific database records
-- Input validation
-- Environment variables
-- Secure configuration
-- `.env` excluded from GitHub
-
----
+Supported reporting periods: Today, Week, Month, and Year.
 
 ## 🏗️ System Architecture
 
-    🌱 CARBONTRACK
-            │
-            ▼
-    ┌─────────────────────────┐
-    │       FRONTEND          │
-    │                         │
-    │ HTML5                   │
-    │ CSS3                    │
-    │ Bootstrap               │
-    │ JavaScript              │
-    │ Chart.js                │
-    └────────────┬────────────┘
-                 │
-                 │ REST API
-                 ▼
-    ┌─────────────────────────┐
-    │        BACKEND          │
-    │                         │
-    │ Node.js                 │
-    │ Express.js              │
-    │ JWT Authentication      │
-    │ bcryptjs                │
-    └────────────┬────────────┘
-                 │
-                 │ Mongoose
-                 ▼
-    ┌─────────────────────────┐
-    │      MONGODB ATLAS      │
-    │                         │
-    │       ☁️ Cloud DB       │
-    └─────────────────────────┘
-
----
+```text
+                  🌱 CARBONTRACK
+                        |
+                        ▼
+              ┌───────────────────┐
+              │     FRONTEND      │
+              │                   │
+              │ HTML5 / CSS3      │
+              │ Bootstrap 5       │
+              │ JavaScript        │
+              │ Chart.js          │
+              └─────────┬─────────┘
+                        |
+                     REST API
+                        |
+                        ▼
+              ┌───────────────────┐
+              │      BACKEND      │
+              │                   │
+              │ Node.js           │
+              │ Express.js        │
+              │ JWT Authentication│
+              │ bcryptjs          │
+              └─────────┬─────────┘
+                        |
+                     Mongoose
+                        |
+                        ▼
+              ┌───────────────────┐
+              │   MONGODB ATLAS   │
+              │                   │
+              │   Cloud Database  │
+              └───────────────────┘
+```
 
 ## 🔄 Application Workflow
 
-    USER
-      │
-      ▼
-    Register / Login
-      │
-      ▼
-    JWT Authentication
-      │
-      ▼
-    Carbon Calculator
-      │
-      ├── Transportation
-      ├── Electricity
-      ├── Food
-      └── Lifestyle
-      │
-      ▼
-    Carbon Calculation
-      │
-      ▼
-    REST API Backend
-      │
-      ▼
-    MongoDB Atlas
-      │
-      ▼
-    Dashboard & Analytics
-      │
-      ├── History
-      ├── Reports
-      ├── Goals
-      └── Recommendations
+```text
+             USER
+               |
+               ▼
+         Register / Login
+               |
+               ▼
+        JWT Authentication
+               |
+               ▼
+        Carbon Calculator
+               |
+       ┌───────┼────────┐
+       ▼       ▼        ▼
+   Transport Electricity Food
+               |
+               ▼
+           Lifestyle
+               |
+               ▼
+       Carbon Calculation
+               |
+               ▼
+          REST API
+               |
+               ▼
+         MongoDB Atlas
+               |
+               ▼
+       Dashboard & Analytics
+               |
+     ┌─────────┼──────────┐
+     ▼         ▼          ▼
+  History    Reports     Goals
+               |
+               ▼
+       Recommendations
+```
 
----
+## ☁️ Cloud Deployment Architecture
 
-## ☁️ Cloud Computing Architecture
+CarbonTrack uses a three-tier cloud deployment architecture.
 
-    INTERNET
-        │
-        ▼
-    ┌───────────────────┐
-    │      NETLIFY      │
-    │                   │
-    │    Frontend       │
-    └─────────┬─────────┘
-              │
-              │ HTTPS / REST API
-              ▼
-    ┌───────────────────┐
-    │      RENDER       │
-    │                   │
-    │ Node.js Backend   │
-    │ Express.js API    │
-    └─────────┬─────────┘
-              │
-              │ Mongoose
-              ▼
-    ┌───────────────────┐
-    │   MONGODB ATLAS   │
-    │                   │
-    │  Cloud Database   │
-    └───────────────────┘
+```text
+                  INTERNET
+                      |
+                      ▼
+              ┌───────────────┐
+              │    NETLIFY    │
+              │               │
+              │   Frontend    │
+              └───────┬───────┘
+                      |
+                  HTTPS / API
+                      |
+                      ▼
+              ┌───────────────┐
+              │    RENDER     │
+              │               │
+              │ Node.js API   │
+              │ Express.js    │
+              └───────┬───────┘
+                      |
+                   Mongoose
+                      |
+                      ▼
+              ┌───────────────┐
+              │ MONGODB ATLAS │
+              │               │
+              │ Cloud Database│
+              └───────────────┘
+```
 
----
+### Cloud Services
+
+| Service | Purpose |
+|---|---|
+| Netlify | Frontend hosting |
+| Render | Backend API hosting |
+| MongoDB Atlas | Cloud database |
+| GitHub | Source code management |
 
 ## 🛠️ Technology Stack
 
 ### Frontend
-
-- HTML5
-- CSS3
-- Bootstrap 5
-- JavaScript
-- Chart.js
+<p>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white"/>
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white"/>
+</p>
 
 ### Backend
+<p>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white"/>
+  <img src="https://img.shields.io/badge/REST_API-02569B?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Mongoose-880000?style=flat-square&logo=mongoose&logoColor=white"/>
+</p>
 
-- Node.js
-- Express.js
-- REST API
-- Mongoose
+### Database & Security
+<p>
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white"/>
+  <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white"/>
+  <img src="https://img.shields.io/badge/bcryptjs-Security-blue?style=flat-square"/>
+</p>
 
-### Database
-
-- MongoDB Atlas
-
-### Authentication & Security
-
-- JSON Web Token (JWT)
-- bcryptjs
-- Authentication Middleware
-- Environment Variables
-
-### Development Tools
-
-- Git
-- GitHub
-- npm
-- Node.js
-
-### Deployment
-
-- Netlify
-- Render
-- MongoDB Atlas
-
----
+### Cloud & Development Tools
+<p>
+  <img src="https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Render-000000?style=flat-square&logo=render&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white"/>
+  <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"/>
+  <img src="https://img.shields.io/badge/npm-CB3837?style=flat-square&logo=npm&logoColor=white"/>
+</p>
 
 ## 📁 Project Structure
 
-    Personal-Carbon-Footprint-Tracker/
-    │
-    ├── frontend/
-    │   ├── index.html
-    │   ├── login.html
-    │   ├── register.html
-    │   ├── dashboard.html
-    │   ├── calculator.html
-    │   ├── history.html
-    │   ├── profile.html
-    │   ├── reports.html
-    │   ├── settings.html
-    │   │
-    │   ├── css/
-    │   │   ├── style.css
-    │   │   ├── calculator.css
-    │   │   └── history.css
-    │   │
-    │   ├── js/
-    │   │   ├── script.js
-    │   │   ├── auth.js
-    │   │   ├── calculator.js
-    │   │   ├── dashboard.js
-    │   │   ├── history.js
-    │   │   ├── profile.js
-    │   │   ├── reports.js
-    │   │   └── settings.js
-    │   │
-    │   └── assets/
-    │       ├── images/
-    │       └── icons/
-    │
-    ├── backend/
-    │   ├── server.js
-    │   ├── package.json
-    │   ├── package-lock.json
-    │   │
-    │   ├── config/
-    │   │   └── database.js
-    │   │
-    │   ├── controllers/
-    │   │   ├── authController.js
-    │   │   ├── carbonController.js
-    │   │   ├── dashboardController.js
-    │   │   ├── historyController.js
-    │   │   ├── profileController.js
-    │   │   └── reportController.js
-    │   │
-    │   ├── middleware/
-    │   │   ├── authMiddleware.js
-    │   │   └── errorMiddleware.js
-    │   │
-    │   ├── models/
-    │   │   ├── User.js
-    │   │   ├── CarbonRecord.js
-    │   │   ├── Goal.js
-    │   │   └── Recommendation.js
-    │   │
-    │   ├── routes/
-    │   │   ├── auth.js
-    │   │   ├── carbon.js
-    │   │   ├── dashboard.js
-    │   │   ├── history.js
-    │   │   ├── profile.js
-    │   │   └── reports.js
-    │   │
-    │   ├── services/
-    │   │   ├── carbonService.js
-    │   │   ├── recommendationService.js
-    │   │   └── reportService.js
-    │   │
-    │   └── utils/
-    │       ├── carbonFactors.js
-    │       └── validators.js
-    │
-    ├── .gitignore
-    └── README.md
+```text
+Personal-Carbon-Footprint-Tracker/
+│
+├── frontend/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── calculator.html
+│   ├── history.html
+│   ├── profile.html
+│   ├── reports.html
+│   ├── settings.html
+│   │
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── calculator.css
+│   │   └── history.css
+│   │
+│   ├── js/
+│   │   ├── script.js
+│   │   ├── auth.js
+│   │   ├── calculator.js
+│   │   ├── dashboard.js
+│   │   ├── history.js
+│   │   ├── profile.js
+│   │   ├── reports.js
+│   │   └── settings.js
+│   │
+│   └── assets/
+│       ├── images/
+│       └── icons/
+│
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   ├── package-lock.json
+│   │
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   └── utils/
+│
+├── .gitignore
+└── README.md
+```
 
----
+## 📊 Carbon Calculation Methodology
 
-## 📊 Carbon Calculation
+CarbonTrack estimates emissions using activity-specific inputs and emission factors.
 
-### Transportation
+| Category | Calculation Inputs |
+|---|---|
+| Transportation | Vehicle type, fuel type, travel distance |
+| Electricity | Electricity consumption, renewable energy usage |
+| Food | Food habits, food type, dairy consumption |
+| Lifestyle | Lifestyle activity level |
 
-Factors considered:
+The selected inputs are combined to estimate the user's overall carbon footprint.
 
-- Vehicle type
-- Fuel type
-- Travel distance
-- Public transportation
-- Flights
+> **Note:** CarbonTrack provides estimated emissions for educational and personal tracking purposes. Actual emissions may vary depending on energy sources, travel conditions, individual consumption, and other environmental factors.
 
-### Electricity
+## 🔐 Security Implementation
 
-Factors considered:
+The application incorporates:
 
-- Electricity consumption
-- Renewable energy usage
-
-### Food
-
-Factors considered:
-
-- Food type
-- Dairy consumption
-
-### Lifestyle
-
-Factors considered:
-
-- Lifestyle activity level
-
-The selected inputs are combined to produce an estimated total carbon footprint.
-
-> CarbonTrack provides estimated values for tracking and educational purposes. Actual emissions can vary depending on individual circumstances, energy sources, travel conditions, and other real-world factors.
-
----
-
-## ☁️ Cloud Computing Implementation
-
-CarbonTrack demonstrates:
-
-- Cloud-hosted database using MongoDB Atlas
-- Cloud-hosted backend
-- Cloud-hosted frontend
-- REST API communication
-- Remote data storage
-- Authentication and authorization
-- Cloud deployment
-- Client-server architecture
+- JWT-based authentication
+- Password hashing with bcryptjs
+- Protected API routes
+- Authentication middleware
+- User-specific database records
+- Input validation
 - Environment-based configuration
-
----
-
-## 🔐 Environment Variables
-
-Sensitive configuration is stored locally in:
-
-    backend/.env
-
-Example:
-
-    MONGODB_URI=your_mongodb_atlas_connection_string
-    JWT_SECRET=your_secret_key
-    PORT=5000
-
-The `.env` file is excluded from Git using `.gitignore`.
-
-Never upload:
-
-- Database passwords
-- JWT secrets
-- API keys
-- Private credentials
-- Sensitive configuration
-
----
-
-## ⚙️ Local Installation
-
-### 1. Clone the Repository
-
-    git clone https://github.com/abhinayakuchi-source/cloud-based-Personal-Carbon-Footprint-Tracker.git
-
-### 2. Enter the Project
-
-    cd Personal-Carbon-Footprint-Tracker
-
-### 3. Install Backend Dependencies
-
-    cd backend
-    npm install
-
-### 4. Create Environment Variables
-
-Create:
-
-    backend/.env
-
-Add:
-
-    MONGODB_URI=your_mongodb_atlas_connection_string
-    JWT_SECRET=your_secret_key
-    PORT=5000
-
-### 5. Start the Backend
-
-    npm start
-
-For development:
-
-    npm run dev
-
-Backend:
-
-    http://localhost:5000
-
-### 6. Open the Frontend
-
-Open:
-
-    frontend/index.html
-
-in a web browser.
-
----
+- Sensitive credentials excluded from GitHub
 
 ## 🔗 API Endpoints
 
-### Authentication
+| Module | Method | Endpoint |
+|---|---|---|
+| Register | POST | `/api/auth/register` |
+| Login | POST | `/api/auth/login` |
+| Carbon Calculator | POST | `/api/carbon` |
+| Dashboard | GET | `/api/dashboard` |
+| History | GET | `/api/history` |
+| Profile | GET | `/api/profile` |
+| Update Profile | PUT | `/api/profile` |
+| Change Password | PUT | `/api/profile/password` |
+| Reports | GET | `/api/reports` |
+| Health Check | GET | `/api/health` |
 
-    POST /api/auth/register
-    POST /api/auth/login
+## ⚙️ Local Installation & Setup
 
-### Carbon Calculator
+### 1. Clone the Repository
 
-    POST /api/carbon
+```bash
+git clone https://github.com/abhinayakuchi-source/cloud-based-Personal-Carbon-Footprint-Tracker.git
+```
 
-### Dashboard
+### 2. Navigate to the Project
 
-    GET /api/dashboard
+```bash
+cd cloud-based-Personal-Carbon-Footprint-Tracker
+```
 
-### History
+### 3. Install Backend Dependencies
 
-    GET /api/history
+```bash
+cd backend
+npm install
+```
 
-### Profile
+### 4. Configure Environment Variables
 
-    GET /api/profile
-    PUT /api/profile
-    PUT /api/profile/password
+Create a `.env` file inside the backend directory.
 
-### Reports
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_secret_key
+PORT=5000
+```
 
-    GET /api/reports
+### 5. Start the Backend
 
-### Health Check
+```bash
+npm start
+```
 
-    GET /api/health
+For development:
 
----
+```bash
+npm run dev
+```
 
-## 🧪 Testing
+Backend URL:
 
-The application can be tested for:
+```text
+http://localhost:5000
+```
 
-- User registration
-- User login
+### 6. Open the Frontend
+
+Open `frontend/index.html` in your web browser.
+
+**Important:** Configure the frontend API base URL to point to your local backend when running locally.
+
+## 🧪 Testing & Validation
+
+The application can be tested across the following areas:
+
+- User registration and login
 - JWT authentication
 - Password hashing
-- Carbon calculations
+- Carbon emission calculations
 - Carbon record creation
-- MongoDB storage
+- MongoDB data storage
 - Dashboard analytics
-- Category breakdown
-- Monthly trends
+- Category-wise breakdown
+- Monthly emission trends
 - History filtering
 - Profile updates
 - Password changes
-- Reports
-- Smart recommendations
-- API health
+- Reports and recommendations
+- API health checks
 - Cloud database connectivity
-- Live deployment
+- Live application deployment
 
----
+## 🚀 Live Deployment
 
-## 🚀 Deployment
+CarbonTrack is deployed using cloud services.
 
-CarbonTrack is deployed using a cloud-based architecture.
-
-### Frontend
-
-**Netlify**
-
-Used to host the public CarbonTrack website.
-
-### Backend
-
-**Render**
-
-Used to host the Node.js and Express.js backend API.
-
-### Database
-
-**MongoDB Atlas**
-
-Used as the cloud database.
-
-### Deployment Flow
-
-    GitHub
-       │
-       ├──────────────► Netlify
-       │                  │
-       │                  ▼
-       │              Frontend
-       │
-       └──────────────► Render
-                          │
-                          ▼
-                      Backend API
-                          │
-                          ▼
-                     MongoDB Atlas
-                          │
-                          ▼
-                     Cloud Database
-
----
-
-## 🌍 Live Application
-
-🌐 **Live Application:**
-
-https://carbontrack-platform.netlify.app/
-
-⚙️ **Backend API:**
-
-https://carbontrack-api-p2lz.onrender.com/
-
-☁️ **Database:**
-
-MongoDB Atlas
-
-CarbonTrack is deployed as a cloud-based application and can be accessed through a web browser without requiring local setup.
-
----
-
+| Component | Platform | Link |
+|---|---|---|
+| Frontend | Netlify | [Open Application](https://carbontrack-platform.netlify.app/) |
+| Backend | Render | [Open Backend API](https://carbontrack-api-p2lz.onrender.com/) |
+| Database | MongoDB Atlas | Cloud-hosted database |
+| Source Code | GitHub | [View Repository](https://github.com/abhinayakuchi-source/cloud-based-Personal-Carbon-Footprint-Tracker) |
 
 ## 🔮 Future Enhancements
 
@@ -713,61 +517,57 @@ CarbonTrack is deployed as a cloud-based application and can be accessed through
 - Production monitoring
 - Improved mobile experience
 
----
+## 🎓 Academic & Technical Learning Outcomes
 
-## 🎓 Academic Value
-
-This project demonstrates practical knowledge of:
+This project demonstrates practical implementation of:
 
 - Cloud Computing
 - Full-Stack Web Development
 - REST API Development
 - Database Management
 - MongoDB Atlas
-- Authentication
+- Authentication and Authorization
 - Data Analytics
 - Data Visualization
 - Software Architecture
-- Cloud Deployment
+- Cloud Application Deployment
 - Git and GitHub
 - Secure Web Application Development
 
----
-
 ## 💼 Resume Description
 
-**CarbonTrack — Cloud-Based Personal Carbon Footprint Tracking and Analytics Platform**
+**CarbonTrack – Cloud-Based Personal Carbon Footprint Tracking and Analytics Platform**
 
-Developed a full-stack cloud-based platform that enables users to calculate, track, analyze, and monitor personal carbon emissions across transportation, electricity, food, and lifestyle categories. Implemented JWT authentication, bcrypt password hashing, MongoDB Atlas cloud storage, interactive Chart.js dashboards, historical analytics, personal goals, reports, and sustainability recommendations. Designed and deployed the application using Netlify, Render, and MongoDB Atlas.
+Developed a full-stack cloud-based platform that enables users to calculate, track, analyze, and monitor personal carbon emissions across transportation, electricity, food, and lifestyle categories. Implemented JWT authentication, bcrypt password hashing, MongoDB Atlas cloud storage, interactive Chart.js dashboards, historical analytics, personal carbon goals, reports, and sustainability recommendations. Deployed the application using Netlify, Render, and MongoDB Atlas.
 
----
-
-## 👨‍💻 Developer
+## 👩‍💻 Developer
 
 **Abhinaya Kuchi**
 
 B.Tech – Artificial Intelligence & Data Science
 
-GitHub:
-
-https://github.com/abhinayakuchi-source
-
----
+<p align="left">
+  <a href="https://abhinayakuchi-source.github.io/kuchi-abhinaya-portfolio/">
+    <img src="https://img.shields.io/badge/Portfolio-Visit-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+  </a>
+  <a href="https://www.linkedin.com/in/abhinaya-kuchi/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
+  </a>
+  <a href="https://github.com/abhinayakuchi-source">
+    <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white"/>
+  </a>
+</p>
 
 ## 📜 License
 
 This project is developed for educational, academic, portfolio, and demonstration purposes.
 
----
-
 ## ⭐ Support
 
-If you find CarbonTrack useful or interesting, consider giving the repository a ⭐ on GitHub.
-
----
+If you find CarbonTrack interesting, consider giving this repository a ⭐ on GitHub.
 
 <p align="center">
-  🌱 <strong>CarbonTrack</strong>
-  <br>
-  Track your footprint • Understand your impact • Build a sustainable future
+  <strong>🌱 CarbonTrack</strong>
+  <br/>
+  Track Your Footprint • Understand Your Impact • Build a Sustainable Future
 </p>
